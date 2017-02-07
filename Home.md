@@ -49,7 +49,26 @@
 * containers are much more lightweight and use far fewer resources than virtual machines
 * containerized applications can be started almost instantly
 
-##What is Docker?
+###What is Docker?
+* Docker has become synonymous with container technology because it has been the most successful at popularizing it
+* Set of tools
+
+##Sample Application
+ In order to demonstrate the container features I took a sample application and containerize them in both Windows and Linux OS.
+[[https://github.com/sairamaj/docker/blob/master/demo/images/sampleapplication.png | alt=Sample application]]
+
+### Web Application
+* Uses [[https://www.asp.net/core | alt=ASP.NET core)
+* Uses Windows Nanoserver with dotnet installed image.
+* Customize middle ware to communicate to custom OAuth server to authenticate the user
+  Note: Not finished just to show a communication between one container app to another container
+
+### OAuth server
+* Dummy OAuth server (implements Authorizaton flow uses in web apps)
+* Uses Node.JS
+* Uses windows server image
+
+
 
 
 
