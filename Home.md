@@ -55,10 +55,11 @@
 
 ##Sample Application
  In order to demonstrate the container features I took a sample application and containerize them in both Windows and Linux OS.
+
 [[https://github.com/sairamaj/docker/blob/master/demo/images/sampleapplication.png | alt=Sample application]]
 
 ### Web Application
-* Uses [[https://www.asp.net/core | alt=ASP.NET core)
+* Uses [ASP.NET core](https://www.asp.net/core)
 * Uses Windows Nanoserver with dotnet installed image.
 * Customize middle ware to communicate to custom OAuth server to authenticate the user
   Note: Not finished just to show a communication between one container app to another container
@@ -67,6 +68,19 @@
 * Dummy OAuth server (implements Authorizaton flow uses in web apps)
 * Uses Node.JS
 * Uses windows server image
+
+###Here are the steps for walk thru
+* Lets build one container manually
+* Verify that application is working or not.
+* Lets automate this container build
+* Lets build multiple containers as single application
+* Lets run multiple containers
+
+For this demo I will be using Windows 2016 VM created in Azure.
+
+With windows 2016 container is feature which can be enabled .
+<image here> which can be installed.
+[Install or getting already a VM from Azure](https://blogs.msdn.microsoft.com/jcorioland/2016/10/13/getting-started-with-windows-containers/)
 
 
 
