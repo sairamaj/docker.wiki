@@ -1,0 +1,55 @@
+## Building Applications ( for .NET developers )
+###  Reference Assemblies(for .NET developers)
+* Needed foo.dll
+* Download from source
+* Un zip it
+* Check in common directory (like toolset)
+* Check this source
+* Reference this assembly in source
+* Build server uses this checked dll during compilation
+
+### How we are doing now?
+* Reference from nuget server
+* Updates the package.json
+* Check in the package.json
+* Foo.dll was is not checked in source
+* Needed different version in different project ,  reference new version from nuget
+* Thing become easy ,right?
+
+##How we are using the software now (either our or 3rd party)
+* Download setup.exe ( .msi/zip )
+* Run setup.exe to install
+* Run the installed software
+* Needed new version?
+* Uninstall existing version
+*  Do the above steps for new version
+*  Run new versioned software
+* Needed old version again for some reason(say for testing in old)
+      * Uninstall existing
+      * Install old and use it
+* Needed new again?
+    * repeat
+
+##How we will run software in future?
+  Lets revisit this after going through the container technology
+
+##What is Container?
+* Containers are a solution to the problem of how to get software to run reliably when moved from one computing environment to another
+* This could be from a developer's laptop to a test environment, from a staging environment into production and perhaps from a physical machine in a data center to a virtual machine in a private or public cloud
+* Consists of an entire run time environment: an application, plus all its dependencies, libraries and other binaries, and configuration files needed to run it, bundled into one package
+
+## Is it Virtual Machine?
+###virtualization technology
+* the package that can be passed around is a virtual machine and it includes an entire operating system as well as the application
+* A physical server running three virtual machines would have a hyper visor and three separate operating systems running on top of it.
+* may take several minutes to boot up their operating systems and begin running the applications they host
+
+###containerized applications
+* runs a single operating system, and each container shares the operating system kernel with the other containers
+* containers are much more lightweight and use far fewer resources than virtual machines
+* containerized applications can be started almost instantly
+
+##What is Docker?
+
+
+
