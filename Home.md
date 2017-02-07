@@ -79,9 +79,28 @@
 For this demo I will be using Windows 2016 VM created in Azure.
 
 With windows 2016 container is feature which can be enabled .
-<image here> which can be installed.
+[[https://github.com/sairamaj/docker/blob/master/demo/images/windows2016_withcontainerfeature.png]]
+
 [Install or getting already a VM from Azure](https://blogs.msdn.microsoft.com/jcorioland/2016/10/13/getting-started-with-windows-containers/)
 
+lets to docker hub where public [repositories](https://hub.docker.com) exits
+	search for "microsoft nanoserver dotnet"
+	[[https://github.com/sairamaj/docker/blob/master/demo/images/dockerhubsearch.png]] 
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-dotnet-nanoserver.png]]
+
+### First you need to pull this image on to the server
+> docker pull microsoft/dotnet-nightly:nanoserver
+It will download only the changes if you have previously downloaded.
+you can see all the images on your machine downloaded by 
+> docker images
+[[image url]]
+
+### Lets run this image and see what we have on this.
+> docker run -it -p:5000:5000 c11
+[[ docker run image]]
+
+[[ docker shell image]]
+ 
 
 
 
