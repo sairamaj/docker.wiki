@@ -134,6 +134,16 @@ We can run with this new image and everything remains same where we can see the 
 
  
 
-Now the we have done ASP.NET web app lets do OAuth. 
+##Now the we have done ASP.NET web app lets do OAuth. 
+As we have built our web app manually lets automate the build process for OAuth server.
+For automation we need a docker file with set instructions.
+
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-build-with-dockerfile.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-build-with-dockerfile_2.png]]
+
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-build-with-dockerfile_image.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-oauth-backgroun.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-oauth-working.png]]
+
 
 
