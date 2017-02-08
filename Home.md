@@ -100,13 +100,16 @@ lets to docker hub where public [repositories](https://hub.docker.com) exits
 
 ### First you need to pull this image on to the server
 > docker pull microsoft/dotnet-nightly:nanoserver
+
 It will download only the changes if you have previously downloaded.
 you can see all the images on your machine downloaded by 
 > docker images
+
 [[https://github.com/sairamaj/docker/blob/master/demo/images/dockerpullimage.png]]
 
 ### Lets run this image and see what we have on this.
 > docker run -it -p:5000:5000 c11
+
 [[https://github.com/sairamaj/docker/blob/master/demo/images/dockerruninteractive.png]]
 
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/dockerruncmdshell.png]]
@@ -114,24 +117,31 @@ you can see all the images on your machine downloaded by
 ### Lets build a sample .NET ASP.NET web application interactively
    We are doing this just to find out what we have in container and if needed what we can do to container. In reality we will automate this with external docker configuration file ( we will see this shortly after this manual steps)
 
-[[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainer.png]
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainer.png]]
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainerwithenv.png]]
 
+#### see what containers are running
+> docker ps 
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/ipaddressofrunningcontainer.png]]
+
+#### browse the web page
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/workingaspnetpageinbrowser.png]]
 
 ## Lets customize this Web app with custom authentication
-After this we will see Login page with both Microsoft and Custom authentication buttons. For this we need to copy the files from host machine directory to container. while running container we can map the volumes from host to container where container can get access to host directory
+After this customization, we will see Login page with both Microsoft and Custom authentication buttons. For this we need to copy the files from host machine directory to container. while running container we can map the volumes from host to container where container can get access to host directory
 
 Lets do run with shared folder mapping
+> docker run -it -p:5000:5000 -v c:\testing:c:\hosttesting c113
+
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-with-volumesharing.png]]
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/container-showing-hostdirectory.png]]
 
 ### Copy files from host directory to enable custom authentication
 [[https://github.com/sairamaj/docker/blob/master/demo/images/copyfiles-from-hostdirectory.png]]
+#### browse the page and navigate to Login page
 [[https://github.com/sairamaj/docker/blob/master/demo/images/customauthentication_showin_login_page.png]]
  
-Containers are read only that means if we delete this container we loose everything. In order to save this we can use commit command to save it to new image with our current settings so that we can re create with current status.
+Containers are read only that means if we remove this container we loose everything. In order to save this we can use commit command to save it to new image with our current settings so that we can re create with current status.
 
 > docker commit <containerid> repostory:tag
 [[https://github.com/sairamaj/docker/blob/master/demo/images/container-commit.png]]
@@ -139,14 +149,15 @@ Containers are read only that means if we delete this container we loose everyth
 
 We can run with this new image and everything remains same where we can see the custom files copied over with dotnet web app.
 
+### Run the newly saved image
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-with-saved-image.png]]
+#### see the new image
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-with-saved-image_showing_contents.png]]
 
  
-
 ##Now that we have done ASP.NET web app manually lets do automate OAuth . 
 As we have built our web app manually lets automate the build process for OAuth server.
-For automation we need a docker file with set instructions.
+For automation we need a docker file with set of instructions.
 
 ```.yml
 FROM microsoft/windowsservercore
@@ -178,15 +189,22 @@ EXPOSE 5001
 CMD [ "npm.cmd", "start" ]
 ```
 
+> docker build -f .\oauth.dockerfile -t oauthdemo:test .
+
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-build-with-dockerfile.png]]
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-build-with-dockerfile_2.png]]
 
+#### see the new image created.
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-build-with-dockerfile_image.png]]
+#### run the image in background ( instead of interactive )
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-oauth-backgroun.png]]
+#### get the ipd address
+>docker inspect <containerid> | sls ipadd
+
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-oauth-working.png]]
 
 # Running multiple containers
-Now the we have run web app and oauth server containers lets how we can automate running these 2 containers simultaneously and web app communicate to oAuth server.
+Now the we have run web app and oauth server containers (web app manually and automated oauth) lets see how we can automate running these 2 containers simultaneously and web app communicate to oAuth server.
 
 _docker-compose_ is the tool one can use to build, run, stop multiple containers at the same time.
 
@@ -221,6 +239,9 @@ networks:
     external:
       name: nat
 ```
+
+> docker-compose build
+
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-compose1.png]]
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-compose2.png]]
 
