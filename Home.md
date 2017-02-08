@@ -145,5 +145,10 @@ For automation we need a docker file with set instructions.
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-oauth-backgroun.png]]
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-oauth-working.png]]
 
+# Running multiple containers
+Now the we have run web app and oauth server containers lets how we can automate running these 2 containers simultaneously and web app communicate to oAuth server.
+
+_docker-compose_ is the tool one can use to build, run, stop multiple containers at the same time.
+
 
 
