@@ -150,5 +150,13 @@ Now the we have run web app and oauth server containers lets how we can automate
 
 _docker-compose_ is the tool one can use to build, run, stop multiple containers at the same time.
 
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-compose1.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-compose2.png]]
+
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-network-ls.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-network-inspect.png]]
+
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-compose-web-login-success.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/web-oauth-communication.png]]
 
 
