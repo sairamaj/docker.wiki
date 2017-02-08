@@ -1,44 +1,54 @@
-## Building Applications ( for .NET developers )
-###  Reference Assemblies(for .NET developers)
+#Overview
+This document is prepared while learning docker containers.
+*    What is current problem we have with software deployment?
+*    What is container?
+*    Demo app - ASP.NET web app Authenticating with custom  OAuth Server (Node.js)
+*    [Source] (https://github.com/sairamaj/docker)
+
+# Current Problem 
+##  Reference Assemblies(Applicable to .NET developers)
+### 3-4 years back
 * Needed foo.dll
 * Download from source
-* Un zip it
+* Unzip it
 * Check in common directory (like toolset)
 * Check this source
 * Reference this assembly in source
 * Build server uses this checked dll during compilation
 
-### How we are doing now?
+### Current
 * Reference from nuget server
-* Updates the package.json
+* Update the package.json
 * Check in the package.json
 * Foo.dll was is not checked in source
 * Needed different version in different project ,  reference new version from nuget
 * Thing become easy ,right?
 
-##How we are using the software now (either our or 3rd party)
+## Software Installation
+### Current
 * Download setup.exe ( .msi/zip )
 * Run setup.exe to install
 * Run the installed software
 * Needed new version?
-* Uninstall existing version
-*  Do the above steps for new version
-*  Run new versioned software
+      * Uninstall existing version
+      * Do the above steps for new version
+      * Run new versioned software
 * Needed old version again for some reason(say for testing in old)
       * Uninstall existing
       * Install old and use it
 * Needed new again?
     * repeat
 
-##How we will run software in future?
+##Future?
   Lets revisit this after going through the container technology
 
-##What is Container?
+#What is Container?
 * Containers are a solution to the problem of how to get software to run reliably when moved from one computing environment to another
 * This could be from a developer's laptop to a test environment, from a staging environment into production and perhaps from a physical machine in a data center to a virtual machine in a private or public cloud
 * Consists of an entire run time environment: an application, plus all its dependencies, libraries and other binaries, and configuration files needed to run it, bundled into one package
 
 ## Is it Virtual Machine?
+   In way it is with certain differences.
 ###virtualization technology
 * the package that can be passed around is a virtual machine and it includes an entire operating system as well as the application
 * A physical server running three virtual machines would have a hyper visor and three separate operating systems running on top of it.
@@ -49,11 +59,11 @@
 * containers are much more lightweight and use far fewer resources than virtual machines
 * containerized applications can be started almost instantly
 
-###What is Docker?
+#What is Docker?
 * Docker has become synonymous with container technology because it has been the most successful at popularizing it
 * Set of tools
 
-##Sample Application
+#Sample Application
  In order to demonstrate the container features I took a sample application and containerize them in both Windows and Linux OS.
 
 [[https://github.com/sairamaj/docker/blob/master/demo/images/sampleapplication.png | alt=Sample application]]
@@ -71,14 +81,14 @@
 
 ###Here are the steps for walk thru
 * Lets build one container manually
-* Verify that application is working or not.
-* Lets automate this container build
+* Verify that application is working.
+* Lets automate the 2nd container build
 * Lets build multiple containers as single application
 * Lets run multiple containers
 
 For this demo I will be using Windows 2016 VM created in Azure.
 
-With windows 2016 container is feature which can be enabled .
+With windows 2016, container is feature which can be enabled .
 [[https://github.com/sairamaj/docker/blob/master/demo/images/windows2016_withcontainerfeature.png]]
 
 [Install or getting already a VM from Azure](https://blogs.msdn.microsoft.com/jcorioland/2016/10/13/getting-started-with-windows-containers/)
