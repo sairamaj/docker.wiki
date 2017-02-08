@@ -254,4 +254,10 @@ networks:
 [[https://github.com/sairamaj/docker/blob/master/demo/images/docker-compose-web-login-success.png]]
 [[https://github.com/sairamaj/docker/blob/master/demo/images/web-oauth-communication.png]]
 
+# Lets address Software deployment issue now 
+As we have seen the containers in action our software deployment can be converted like below
+* Build servers will produce images with loaded software ( instead of setup.exe/*.msi )
+* Build servers will publish these images in central repository (either private or public)
+* Deployment servers (either physical or VMs) will use _docker run <image>_ to run the software
 
+   
