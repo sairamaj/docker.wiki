@@ -5,7 +5,7 @@ This document is prepared while learning docker containers.
 *    Demo app - ASP.NET web app Authenticating with custom  OAuth Server (Node.js)
 *    [Source] (https://github.com/sairamaj/docker)
 
-# Current Problem 
+# Software Development  
 ##  Reference Assemblies(Applicable to .NET developers)
 ### 3-4 years back
 * Needed foo.dll
@@ -24,7 +24,7 @@ This document is prepared while learning docker containers.
 * Needed different version in different project ,  reference new version from nuget
 * Thing become easy ,right?
 
-## Software Installation
+# Software Deployment  
 ### Current
 * Download setup.exe ( .msi/zip )
 * Run setup.exe to install
@@ -73,11 +73,13 @@ This document is prepared while learning docker containers.
 * Uses Windows Nanoserver with dotnet installed image.
 * Customize middle ware to communicate to custom OAuth server to authenticate the user
   Note: Not finished just to show a communication between one container app to another container
+* [Source](https://github.com/sairamaj/docker/tree/master/src/web)
 
 ### OAuth server
 * Dummy OAuth server (implements Authorizaton flow uses in web apps)
 * Uses Node.JS
 * Uses windows server image
+* [Source](https://github.com/sairamaj/docker/tree/master/src/oauthserver)
 
 ###Here are the steps for walk thru
 * Lets build one container manually
