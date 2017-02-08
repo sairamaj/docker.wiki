@@ -93,15 +93,20 @@ lets to docker hub where public [repositories](https://hub.docker.com) exits
 It will download only the changes if you have previously downloaded.
 you can see all the images on your machine downloaded by 
 > docker images
-[[image url]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/dockerpullimage.png]]
 
 ### Lets run this image and see what we have on this.
 > docker run -it -p:5000:5000 c11
-[[ docker run image]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/dockerruninteractive.png]]
 
-[[ docker shell image]]
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/dockerruncmdshell.png]]
  
+### Lets build a sample .NET ASP.NET web application interactively
+   We are doing this just to find out what we have in container and if needed what we can do to container. In reality we will automate this with external docker configuration file ( we will see this shortly after this manual steps)
 
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainer.png]
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainerwithenv.png]
 
-
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/ipaddressofrunningcontainer.png]]
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/workingaspnetpageinbrowser.png]]
 
