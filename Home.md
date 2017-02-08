@@ -121,5 +121,19 @@ Lets do run with shared folder mapping
 [[https://github.com/sairamaj/docker/blob/master/demo/images/copyfiles-from-hostdirectory.png]]
 [[https://github.com/sairamaj/docker/blob/master/demo/images/customauthentication_showin_login_page.png]]
  
+Containers are read only that means if we delete this container we loose everything. In order to save this we can use commit command to save it to new image with our current settings so that we can re create with current status.
+
+> docker commit <containerid> repostory:tag
+[[https://github.com/sairamaj/docker/blob/master/demo/images/container-commit.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/showing_commited_image.png]]
+
+We can run with this new image and everything remains same where we can see the custom files copied over with dotnet web app.
+
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-with-saved-image.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-with-saved-image_showing_contents.png]]
+
+ 
+
+Now the we have done ASP.NET web app lets do OAuth. 
 
 
