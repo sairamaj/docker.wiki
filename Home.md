@@ -105,8 +105,21 @@ you can see all the images on your machine downloaded by
    We are doing this just to find out what we have in container and if needed what we can do to container. In reality we will automate this with external docker configuration file ( we will see this shortly after this manual steps)
 
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainer.png]
-[[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainerwithenv.png]
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/rundotnetcommandsincontainerwithenv.png]]
 
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/ipaddressofrunningcontainer.png]]
 [[ https://github.com/sairamaj/docker/blob/master/demo/images/workingaspnetpageinbrowser.png]]
+
+## Lets customize this Web app with custom authentication
+After this we will see Login page with both Microsoft and Custom authentication buttons. For this we need to copy the files from host machine directory to container. while running container we can map the volumes from host to container where container can get access to host directory
+
+Lets do run with shared folder mapping
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/docker-run-with-volumesharing.png]]
+[[ https://github.com/sairamaj/docker/blob/master/demo/images/container-showing-hostdirectory.png]]
+
+### Copy files from host directory to enable custom authentication
+[[https://github.com/sairamaj/docker/blob/master/demo/images/copyfiles-from-hostdirectory.png]]
+[[https://github.com/sairamaj/docker/blob/master/demo/images/customauthentication_showin_login_page.png]]
+ 
+
 
